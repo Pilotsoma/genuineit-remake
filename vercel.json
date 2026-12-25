@@ -1,0 +1,372 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/company-profile.php",
+      "destination": "/company/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mission.php",
+      "destination": "/company/mission-values/",
+      "statusCode": 301
+    },
+    {
+      "source": "/it-services.php",
+      "destination": "/company/clients-partners/",
+      "statusCode": 301
+    },
+    {
+      "source": "/clients.php",
+      "destination": "/company/clients-partners/",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonials.php",
+      "destination": "/company/testimonials/",
+      "statusCode": 301
+    },
+    {
+      "source": "/employees.php",
+      "destination": "/resources/employees/",
+      "statusCode": 301
+    },
+    {
+      "source": "/careers.php",
+      "destination": "/careers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/git-domestic-career.php",
+      "destination": "/careers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lca.php",
+      "destination": "/compliance/lca/",
+      "statusCode": 301
+    },
+    {
+      "source": "/engaging-with-us.php",
+      "destination": "/contact/business-inquiries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/partnering-us.php",
+      "destination": "/contact/partnerships/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact.php",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disclaimer.php",
+      "destination": "/legal/disclaimer/",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/lca_docs/I-200-24157-07185.pdf",
+      "destination": "/images/lca_docs/I-200-24157-071855.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/professional-services.php",
+      "destination": "/services/professional-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/training.php",
+      "destination": "/services/training/",
+      "statusCode": 301
+    },
+    {
+      "source": "/it-out-sourcing.php",
+      "destination": "/services/it-outsourcing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/change-mgmnt.php",
+      "destination": "/services/change-management/",
+      "statusCode": 301
+    },
+    {
+      "source": "/enterprise-architecture.php",
+      "destination": "/services/enterprise-architecture/",
+      "statusCode": 301
+    },
+    {
+      "source": "/bpm-mgmnt-services.php",
+      "destination": "/services/bpm-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/program-mgmnt-support.php",
+      "destination": "/services/program-management-support/",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-process-outsourcing.php",
+      "destination": "/services/business-process-outsourcing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/application-development.php",
+      "destination": "/services/application-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/application-integration.php",
+      "destination": "/services/application-integration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/web-app-development.php",
+      "destination": "/services/web-application-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/soa-services.php",
+      "destination": "/services/soa-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-development.php",
+      "destination": "/services/product-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-management.php",
+      "destination": "/services/product-management/",
+      "statusCode": 301
+    },
+    {
+      "source": "/prototyping.php",
+      "destination": "/services/prototyping/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sustenance-eng.php",
+      "destination": "/services/sustenance-engineering/",
+      "statusCode": 301
+    },
+    {
+      "source": "/quality-assurance.php",
+      "destination": "/services/quality-assurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cloud-services.php",
+      "destination": "/services/cloud-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/configuration-mgmnt.php",
+      "destination": "/services/configuration-management/",
+      "statusCode": 301
+    },
+    {
+      "source": "/data-mgmnt.php",
+      "destination": "/services/data-management/",
+      "statusCode": 301
+    },
+    {
+      "source": "/network-operation-center.php",
+      "destination": "/services/network-operations-center/",
+      "statusCode": 301
+    },
+    {
+      "source": "/production-support.php",
+      "destination": "/services/production-support/",
+      "statusCode": 301
+    },
+    {
+      "source": "/legacy-sw-migration.php",
+      "destination": "/services/legacy-software-migration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/application-server-sw-migration.php",
+      "destination": "/services/application-server-migration/",
+      "statusCode": 301
+    },
+    {
+      "source": "/android-appln-development.php",
+      "destination": "/services/android-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/iphone-app-dev.php",
+      "destination": "/services/iphone-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blackberry-app-dev.php",
+      "destination": "/services/blackberry-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/windows-app-dev.php",
+      "destination": "/services/windows-mobile-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/e-learning.php",
+      "destination": "/services/e-learning/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oracle-app-expertise.php",
+      "destination": "/solutions/oracle-applications/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sap.php",
+      "destination": "/solutions/sap/",
+      "statusCode": 301
+    },
+    {
+      "source": "/microsoft-dynamics.php",
+      "destination": "/solutions/microsoft-dynamics/",
+      "statusCode": 301
+    },
+    {
+      "source": "/salesforce-crm.php",
+      "destination": "/solutions/salesforce-crm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/siebel.php",
+      "destination": "/solutions/siebel-crm/",
+      "statusCode": 301
+    },
+    {
+      "source": "/content-mgmt-solution.php",
+      "destination": "/solutions/content-management/",
+      "statusCode": 301
+    },
+    {
+      "source": "/share-point-consulting.php",
+      "destination": "/solutions/sharepoint/",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-intelligence-data-warehousing.php",
+      "destination": "/solutions/business-intelligence/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ecommerce.php",
+      "destination": "/solutions/ecommerce/",
+      "statusCode": 301
+    },
+    {
+      "source": "/utilities.php",
+      "destination": "/industries/energy-utilities/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oil-gas.php",
+      "destination": "/industries/oil-gas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/manufacturing.php",
+      "destination": "/industries/manufacturing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/defence.php",
+      "destination": "/industries/defense/",
+      "statusCode": 301
+    },
+    {
+      "source": "/banking.php",
+      "destination": "/industries/banking/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insurance.php",
+      "destination": "/industries/insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/health-care.php",
+      "destination": "/industries/health-care/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pharmaceauticals.php",
+      "destination": "/industries/pharma-life-sciences/",
+      "statusCode": 301
+    },
+    {
+      "source": "/government.php",
+      "destination": "/industries/government/",
+      "statusCode": 301
+    },
+    {
+      "source": "/transportation.php",
+      "destination": "/industries/transportation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/communications.php",
+      "destination": "/industries/communications/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retails.php",
+      "destination": "/industries/retail/",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/inquiry/",
+      "destination": "/api/inquiry"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+        }
+      ]
+    }
+  ]
+}

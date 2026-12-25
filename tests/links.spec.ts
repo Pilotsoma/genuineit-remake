@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { sitemapPaths, legacyRedirects } from "./helpers";
 
@@ -37,6 +38,14 @@ test.describe("legacy redirects", () => {
       expect(target.status()).toBe(200);
     });
   }
+});
+
+test("Vercel gets the same legacy redirects and security headers as Apache", () => {
+  const vercel = JSON.parse(readFileSync("vercel.json", "utf8"));
+  expect(vercel.redirects).toEqual(legacyRedirects.map((r) => ({ source: r.from, destination: r.to, statusCode: 301 })));
+  const apache = Array.from(readFileSync("deploy/apache/.htaccess", "utf8").matchAll(/^  Header always set (\S+) "(.*)"$/gm)).map((m) => ({ key: m[1], value: m[2] }));
+  expect(apache.length).toBeGreaterThan(4);
+  expect(vercel.headers).toEqual([{ source: "/(.*)", headers: apache }]);
 });
 
 test("brochure, flyer and employee documents are retained at original URLs", async ({ request }) => {
