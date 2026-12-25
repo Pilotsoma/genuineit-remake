@@ -1,8 +1,8 @@
 import { z } from "zod";
 
 /**
- * Client-side mirror of the server rules in public/api/inquiry.php.
- * The PHP handler is the source of truth; keep limits in sync.
+ * Client-side mirror of the server rules in public/api/inquiry.php (Apache) and api/inquiry.ts
+ * (Vercel). The server is the source of truth; keep limits in sync.
  */
 export const INQUIRY_TYPES = ["business", "staffing", "partnership", "general"] as const;
 export type InquiryType = (typeof INQUIRY_TYPES)[number];

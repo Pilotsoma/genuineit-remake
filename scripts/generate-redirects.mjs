@@ -1,5 +1,6 @@
 // Generates the legacy-URL redirect map from the content model (single source of truth):
 //   deploy/apache/.htaccess        -> 301 redirects + security headers + caching for Apache
+//   vercel.json                    -> the same redirects and headers for Vercel
 //   docs/legacy-redirects.json     -> machine-readable map used by tests and documentation
 // Run: node scripts/generate-redirects.mjs   (also runs automatically before `npm run build`)
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -55,6 +56,17 @@ writeFileSync(
   ) + "\n",
 );
 
+// Sent with every response, on both hosts.
+// Next.js static export inlines its bootstrap scripts, so 'unsafe-inline' is required for scripts.
+const securityHeaders = [
+  ["X-Content-Type-Options", "nosniff"],
+  ["X-Frame-Options", "SAMEORIGIN"],
+  ["Referrer-Policy", "strict-origin-when-cross-origin"],
+  ["Permissions-Policy", "camera=(), microphone=(), geolocation=(), interest-cohort=()"],
+  ["Cross-Origin-Opener-Policy", "same-origin"],
+  ["Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"],
+];
+
 const esc = (p) => p.replace(/^\//, "").replace(/[.\-]/g, (c) => "\\" + c);
 
 const htaccess = `# =============================================================================
@@ -83,13 +95,7 @@ ${map.map(([from, to]) => `  RewriteRule ^${esc(from)}$ ${to} [R=301,L]`).join("
 </IfModule>
 
 <IfModule mod_headers.c>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-  Header always set Cross-Origin-Opener-Policy "same-origin"
-  # Next.js static export inlines its bootstrap scripts, so 'unsafe-inline' is required for scripts.
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+${securityHeaders.map(([k, v]) => `  Header always set ${k} "${v}"`).join("\n")}
   # Enable after HTTPS is verified on every subdomain:
   # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 
@@ -126,4 +132,18 @@ ${map.map(([from, to]) => `  RewriteRule ^${esc(from)}$ ${to} [R=301,L]`).join("
 `;
 mkdirSync("deploy/apache", { recursive: true });
 writeFileSync("deploy/apache/.htaccess", htaccess);
+writeFileSync(
+  "vercel.json",
+  JSON.stringify(
+    {
+      $schema: "https://openapi.vercel.sh/vercel.json",
+      redirects: map.map(([source, destination]) => ({ source, destination, statusCode: 301 })),
+      // trailingSlash sends /api/inquiry to /api/inquiry/, so serve the form handler there
+      rewrites: [{ source: "/api/inquiry/", destination: "/api/inquiry" }],
+      headers: [{ source: "/(.*)", headers: securityHeaders.map(([key, value]) => ({ key, value })) }],
+    },
+    null,
+    2,
+  ) + "\n",
+);
 console.log(`generate-redirects: ${map.length} redirects written`);

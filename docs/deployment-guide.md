@@ -30,8 +30,20 @@ npm test          # optional but recommended
 4. Enable the commented HTTPS/canonical-host and HSTS lines in `.htaccess` once TLS is confirmed on both hosts.
 5. Submit `https://genuineitllc.com/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 
-Alternative hosts (Vercel, Netlify, Cloudflare Pages) work for the static files; the redirect list in
-`docs/legacy-redirects.json` must be converted to that platform's format and the form needs a serverless equivalent.
+### Vercel
+
+Vercel deploys every push to `main` to production. It ignores `.htaccess` and cannot run PHP, so it uses:
+
+- `vercel.json` for the legacy redirects and security headers. It is generated together with `.htaccess`; edit
+  `scripts/generate-redirects.mjs`, run `npm run redirects`, and commit the result.
+- `api/inquiry.ts` for the forms, with the same rules as `inquiry.php`. Builds on Vercel point the forms at it.
+
+To turn on form email, add `RESEND_API_KEY` and `MAIL_FROM` (a sender on a domain verified in Resend) under Project →
+Settings → Environment Variables, then redeploy. `MAIL_TO_GENERAL` is optional. The five-per-ten-minutes limit is kept
+in memory per running instance; add a Vercel Firewall rate-limit rule if the form attracts spam.
+
+Other hosts (Netlify, Cloudflare Pages) work for the static files; `docs/legacy-redirects.json` must be converted to that
+platform's format and the form needs a serverless equivalent.
 
 ## 4. Form email delivery
 
