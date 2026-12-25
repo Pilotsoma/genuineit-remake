@@ -35,14 +35,25 @@ Max content width 1320px + fluid gutter (20→64px) via `.container-x`; section 
 `layout/` Header (mega menu, keyboard + Escape), MobileNavigation (focus trap, 44px+ targets), Footer, Logo, Breadcrumbs (+BreadcrumbList schema).
 `sections/` PageHero (dark/light), SectionHeading, BlockRenderer (6 list layouts, split, quote, prose), DetailTemplate, CatalogGroups, ServiceCard, IndustryCard, ClientLogoGrid, CTASection, ContactDetails.
 `forms/` InquiryForm (business, staffing, partnership, general).
-`careers/` JobsExplorer. `compliance/` LcaExplorer. `graphics/` NetworkGlobe, PatternArt (seeded original SVG art used instead of stock photography). `ui/` LinkButton, TextLink, Icon, RevealController.
+`careers/` JobsExplorer. `compliance/` LcaExplorer. `sections/` also holds HeroFilm (home background film) and CapabilityIndex (list that drives one large picture). `ui/` LinkButton, TextLink, Icon, Photo, RevealController.
 
 ## Motion
 
 150–650ms ease-out: hero text rise, scroll reveals (`data-reveal`, content visible without JS), card lift, underline
-links, menu fade, globe arc flow and node pulse. All disabled under `prefers-reduced-motion`.
+links, menu fade, header picture settling into place, picture cross-fade in the capability list. All disabled under
+`prefers-reduced-motion`, which also stops the home film from being downloaded.
 
 ## Imagery
 
-No licensed photography was available, so imagery is original abstract SVG (globe, contour, node graphs) generated
-deterministically in code. Replace with licensed photography by swapping `PatternArt` in cards/heroes.
+One look throughout: blue-hour, navy shadows, cool cyan light, small warm accents, subject on the right and a quiet
+left side for text. All pictures and the home film are AI-generated (Higgsfield, December 2026).
+
+- `src/content/media.ts` is the only place that maps pages to pictures. Industries have one each; services and solutions
+  share one per group; a page without its own falls back to its group, then to the section overview.
+- Files are `public/media/<key>-960.webp` and `<key>-1920.webp` (16:9). To swap a picture, replace both files.
+- The home still is `hero-*.webp` (`hero-portrait.webp` on phones); the film is `hero.mp4`. The film starts and ends on
+  the still, so replace them together. It is not requested below 768px, with reduced motion, or with data saver on.
+- `Photo` renders a picture and is always decorative (`alt=""`). Never caption one as a GenuineIT office, employee,
+  client or project.
+- Text over a picture needs `photo-scrim` (or `hero-scrim`) and AA contrast against the pixels behind it. axe cannot
+  measure that, so check it by eye or by sampling when a picture changes.

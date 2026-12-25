@@ -21,11 +21,11 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        tone="light"
         eyebrow="Contact"
         title="Let’s talk."
         lead="Welcome — we’re glad to have you here. Reach our Houston headquarters by phone or email, or send us a message below."
         crumbs={[{ label: "Contact" }]}
+        media="contact"
       >
         <ul className="mt-10 grid gap-3 sm:grid-cols-3">
           {routes.map((r) => (

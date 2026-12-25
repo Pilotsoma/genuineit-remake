@@ -21,7 +21,7 @@ const links = [
 export default function CompanyHub() {
   return (
     <>
-      <PageHero eyebrow="Company" title="About GenuineIT LLC" lead="A global IT consulting and system development services provider headquartered in Houston, Texas." crumbs={[{ label: "Company" }]} seed="company-hub" />
+      <PageHero eyebrow="Company" title="About GenuineIT LLC" lead="A global IT consulting and system development services provider headquartered in Houston, Texas." crumbs={[{ label: "Company" }]} media="about" />
       <section className="bg-white py-[var(--section-y)]">
         <div className="container-x grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {links.map((l, i) => (

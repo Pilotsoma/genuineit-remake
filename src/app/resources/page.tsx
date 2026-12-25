@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 export default function ResourcesPage() {
   return (
     <>
-      <PageHero tone="light" eyebrow="Resources" title="Corporate resources" lead="Company documents, compliance information and program references." crumbs={[{ label: "Resources" }]} />
+      <PageHero eyebrow="Resources" title="Corporate resources" lead="Company documents, compliance information and program references." crumbs={[{ label: "Resources" }]} />
       <section className="bg-white py-[clamp(3.5rem,2.5rem+3vw,6rem)]">
         <div className="container-x">
           <h2 className="font-display text-2xl font-bold text-ink-900">Company documents</h2>

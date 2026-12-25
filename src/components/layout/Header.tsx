@@ -10,7 +10,6 @@ import { MobileNavigation } from "./MobileNavigation";
 
 export function Header() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -58,9 +57,9 @@ export function Header() {
     closeTimer.current = window.setTimeout(() => setOpen(null), 160);
   }, []);
 
-  // Transparent only over the home hero; otherwise solid navy. Nav styling is always for a
-  // dark surface because the official logo has a white wordmark.
-  const transparent = isHome && !scrolled && !open && !mobileOpen;
+  // At the top of a page that opens on a picture the bar is see-through (globals.css); otherwise
+  // it is solid navy. Nav styling is always for a dark surface because the logo is white.
+  const atTop = !scrolled && !open && !mobileOpen;
   const dark = true;
 
   return (
@@ -68,11 +67,8 @@ export function Header() {
     <header
       ref={headerRef}
       data-site-header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
-        transparent
-          ? "on-dark border-b border-white/10 bg-transparent"
-          : "on-dark border-b border-white/10 bg-ink-900/95 shadow-[0_10px_30px_-18px_rgb(5_13_26/0.6)] backdrop-blur-md"
-      }`}
+      data-at-top={atTop}
+      className="on-dark fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink-900/95 shadow-[0_10px_30px_-18px_rgb(5_13_26/0.6)] backdrop-blur-md transition-[background-color,box-shadow] duration-300"
     >
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
         <Logo priority />
@@ -118,9 +114,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/contact/"
-            className={`hidden min-h-11 items-center gap-2 rounded-[10px] px-4 text-[0.925rem] font-semibold transition-colors sm:inline-flex ${
-              transparent ? "bg-white text-ink-900 hover:bg-blue-50" : "bg-blue-600 text-white hover:bg-blue-500"
-            }`}
+            className="hidden min-h-11 items-center gap-2 rounded-[10px] bg-white px-4 text-[0.925rem] font-semibold text-ink-900 transition-colors hover:bg-blue-50 sm:inline-flex"
           >
             Let&rsquo;s Talk
             <ArrowRight aria-hidden="true" className="size-4" />
@@ -170,7 +164,11 @@ function MegaTrigger({
       id={`nav-trigger-${item.label}`}
       aria-expanded={open}
       aria-controls={`mega-${slug(item.label)}`}
-      onClick={onToggle}
+      onClick={() => {
+        // a hover that is still waiting must not re-open a menu the click just settled
+        if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
+        onToggle();
+      }}
       onMouseEnter={() => {
         if (window.matchMedia("(hover: hover)").matches) hoverTimer.current = window.setTimeout(onHover, 90);
       }}

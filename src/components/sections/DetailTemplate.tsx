@@ -8,7 +8,7 @@ import { SectionHeading } from "./SectionHeading";
 import { catalog, groupTitle, resolveRelated, type Section } from "@/lib/catalog";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
-import { Icon } from "@/components/ui/Icon";
+import { pageMedia } from "@/content/media";
 
 export function DetailTemplate({ section, page }: { section: Section; page: DetailPage }) {
   const cat = catalog[section];
@@ -16,34 +16,26 @@ export function DetailTemplate({ section, page }: { section: Section; page: Deta
   const path = `/${section}/${page.slug}/`;
   const group = groupTitle(section, page.group);
 
-  const aside = (
-    <div className="rounded-[16px] border border-white/12 bg-white/[0.04] p-6 backdrop-blur-sm">
-      <div className="flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-[10px] bg-cyan-400/15 text-cyan-400 ring-1 ring-cyan-400/30">
-          <Icon name={page.icon} className="size-5" />
-        </span>
-        <div>
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/50">{cat.singular} area</p>
-          <p className="font-semibold text-white">{group}</p>
-        </div>
-      </div>
-      {page.technologies && page.technologies.length > 0 && (
-        <div className="mt-6 border-t border-white/10 pt-5">
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.14em] text-white/50">Technologies referenced</p>
-          <ul className="mt-3 flex flex-wrap gap-1.5">
-            {page.technologies.slice(0, 10).map((t) => (
-              <li key={t} className="rounded-md bg-white/[0.07] px-2.5 py-1 text-[0.8rem] text-white/85 ring-1 ring-white/10">
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      <a href="/contact/business-inquiries/" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-white">
-        Discuss your requirements <ArrowUpRight aria-hidden="true" className="size-4" />
-      </a>
-    </div>
+  const discuss = (
+    <a href="/contact/business-inquiries/" className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-[0.95rem] font-semibold text-cyan-400 hover:text-white">
+      Discuss your requirements <ArrowUpRight aria-hidden="true" className="size-4" />
+    </a>
   );
+  const facts = page.technologies?.length ? (
+    <div className="flex flex-col gap-x-10 gap-y-3 py-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-x-5 gap-y-2 md:flex-row md:items-baseline">
+        <p className="shrink-0 text-[0.85rem] font-semibold text-white/75">Technologies referenced</p>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1">
+          {page.technologies.slice(0, 10).map((t) => (
+            <li key={t} className="text-[0.95rem] font-medium text-white">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {discuss}
+    </div>
+  ) : undefined;
 
   return (
     <>
@@ -51,10 +43,12 @@ export function DetailTemplate({ section, page }: { section: Section; page: Deta
         eyebrow={group}
         title={page.title}
         lead={page.lead}
-        seed={path}
+        media={pageMedia(section, page.slug, page.group)}
         crumbs={[{ label: cat.label, href: `/${section}/` }, { label: page.navTitle ?? page.title }]}
-        aside={aside}
-      />
+        footer={facts}
+      >
+        {!facts && <div className="mt-6">{discuss}</div>}
+      </PageHero>
 
       {page.legacyPlatform && (
         <div className="border-b border-line bg-blue-50">

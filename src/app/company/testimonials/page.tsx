@@ -16,7 +16,7 @@ export default function TestimonialsPage() {
         eyebrow="Testimonials"
         title="What our clients are saying."
         crumbs={[{ label: "Company", href: "/company/" }, { label: "Testimonials" }]}
-        seed="testimonials"
+        media="solution-crm"
       />
       <section className="bg-white py-[var(--section-y)]">
         <div className="container-x grid gap-6 lg:grid-cols-2">

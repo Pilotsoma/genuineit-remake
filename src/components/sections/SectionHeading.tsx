@@ -26,7 +26,7 @@ export function SectionHeading({
     >
       <div className={align === "center" ? "" : "max-w-3xl"}>
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <Tag id={id} className={`h-section mt-4 ${dark ? "text-white" : "text-ink-900"}`}>
+        <Tag id={id} className={`h-section ${eyebrow ? "mt-4" : ""} ${dark ? "text-white" : "text-ink-900"}`}>
           {title}
         </Tag>
         {text && <p className="lead mt-5">{text}</p>}

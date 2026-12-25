@@ -18,7 +18,6 @@ export default function LcaPage() {
   return (
     <>
       <PageHero
-        tone="light"
         eyebrow="Compliance"
         title="Labor Condition Applications"
         lead="Public access to GenuineIT LLC Labor Condition Application (LCA) records. Select a record’s PDF to view or download the document."

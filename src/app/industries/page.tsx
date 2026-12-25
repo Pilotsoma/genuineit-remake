@@ -3,6 +3,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { IndustryCard } from "@/components/sections/Cards";
 import { CTASection } from "@/components/sections/CTASection";
 import { pageMetadata } from "@/lib/seo";
+import { pageMedia } from "@/content/media";
 import { industries, industryGroups, additionalSectors } from "@/content/industries";
 
 export const metadata = pageMetadata({
@@ -20,7 +21,7 @@ export default function IndustriesPage() {
         title="Domain knowledge that makes technology work harder."
         lead="Our consultants combine technology skills with an understanding of the challenges, regulations and value chains of the industries they serve."
         crumbs={[{ label: "Industries" }]}
-        seed="industries-overview"
+        media="overview-industries"
       >
         <nav aria-label="Industry groups" className="mt-10 flex flex-wrap gap-2">
           {industryGroups.map((g) => (
@@ -45,7 +46,7 @@ export default function IndustriesPage() {
                 </div>
                 <div className={`grid gap-4 sm:grid-cols-2 ${list.length >= 4 ? "lg:grid-cols-4" : list.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
                   {list.map((p, i) => (
-                    <IndustryCard key={p.slug} href={`/industries/${p.slug}/`} title={p.title} summary={p.summary} icon={p.icon} index={i} />
+                    <IndustryCard key={p.slug} href={`/industries/${p.slug}/`} title={p.title} summary={p.summary} media={pageMedia("industries", p.slug, p.group)} index={i} />
                   ))}
                 </div>
               </section>

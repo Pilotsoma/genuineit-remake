@@ -14,7 +14,6 @@ export default function BusinessInquiriesPage() {
   return (
     <>
       <PageHero
-        tone="light"
         eyebrow="Engaging with us"
         title="Start a conversation."
         lead={`If you are interested in discussing a business situation where GenuineIT may be able to assist, please email ${site.email.general} or use the form below.`}

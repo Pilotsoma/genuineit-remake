@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 export default function EmployeesPage() {
   return (
     <>
-      <PageHero tone="light" eyebrow="Employees" title="Employee resources" lead="Forms and links for GenuineIT employees." crumbs={[{ label: "Resources", href: "/resources/" }, { label: "Employees" }]} />
+      <PageHero eyebrow="Employees" title="Employee resources" lead="Forms and links for GenuineIT employees." crumbs={[{ label: "Resources", href: "/resources/" }, { label: "Employees" }]} />
       <section className="bg-white py-[clamp(3.5rem,2.5rem+3vw,6rem)]">
         <div className="container-x">
           <p className="flex max-w-3xl gap-3 rounded-[12px] border border-[#f2d9a6] bg-[#fff8eb] p-4 text-[0.92rem] leading-relaxed text-[#6b4700]">

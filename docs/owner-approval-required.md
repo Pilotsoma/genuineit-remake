@@ -27,6 +27,7 @@ before launch.
 | 2.1 | New official logo supplied in the request (transparent PNG, white "Genuine" wordmark) | Used in the header, footer, Open Graph image and Organization schema. Because the wordmark is white, the header and footer are always navy | Please supply an **SVG/vector master** and, if available, a dark-on-light variant for light backgrounds and print |
 | 2.2 | Old logo `/images/logo.png` | No longer displayed; file kept so the old URL still works | Approve retiring it later |
 | 2.3 | Proposed tagline "Technology. Talent. Transformation." | Used as the home page hero headline | Approve |
+| 2.4 | Photography and home film are **AI-generated** (Houston skyline, industry scenes, offices) | Used as mood pictures only, with no captions. None shows a real GenuineIT office, employee, client or project; figures are silhouettes or blurred | Approve, or supply real photography to replace individual pictures (see `docs/design-system.md`, Imagery) |
 
 ## 3. Certifications and program references ⚖
 

@@ -105,6 +105,8 @@ ${map.map(([from, to]) => `  RewriteRule ^${esc(from)}$ ${to} [R=301,L]`).join("
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
   ExpiresByType application/pdf "access plus 1 week"
 </IfModule>
 <IfModule mod_headers.c>
