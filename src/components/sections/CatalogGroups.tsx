@@ -1,4 +1,6 @@
 import { catalog, type Section } from "@/lib/catalog";
+import { groupPhoto } from "@/content/media";
+import { Photo } from "@/components/ui/Photo";
 import { ServiceCard } from "./Cards";
 
 /** Grouped catalog listing: sticky group label on the left, cards on the right. */
@@ -6,14 +8,16 @@ export function CatalogGroups({ section, prepend }: { section: Section; prepend?
   const cat = catalog[section];
   return (
     <div className="space-y-20 md:space-y-24">
-      {cat.groups.map((g, gi) => {
+      {cat.groups.map((g) => {
         const pages = cat.pages.filter((p) => p.group === g.id);
         const extra = prepend?.[g.id] ?? [];
         return (
-          <section key={g.id} aria-labelledby={`grp-${g.id}`} className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
+          <section key={g.id} aria-labelledby={`grp-${g.id}`} className="grid gap-8 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-14">
             <div data-reveal className="lg:sticky lg:top-28 lg:self-start">
-              <span className="font-display text-sm font-bold tabular-nums text-blue-600">{String(gi + 1).padStart(2, "0")}</span>
-              <h2 id={`grp-${g.id}`} className="mt-2 font-display text-[1.65rem] font-bold leading-tight text-ink-900">
+              <div aria-hidden="true" className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-ink-900 lg:aspect-[4/3]">
+                <Photo media={groupPhoto(section, g.id)} sizes="(min-width: 1024px) 320px, 100vw" className="object-[72%_50%]" />
+              </div>
+              <h2 id={`grp-${g.id}`} className="mt-6 font-display text-[1.65rem] font-bold leading-tight text-ink-900">
                 {g.title}
               </h2>
               <p className="mt-3 text-[0.98rem] leading-relaxed text-text-muted">{g.description}</p>

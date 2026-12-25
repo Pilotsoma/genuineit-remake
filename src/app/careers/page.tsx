@@ -25,7 +25,7 @@ export default function CareersPage() {
         title="Build Your Future With GenuineIT."
         lead="We welcome new ideas and innovation from all levels and areas of operation — and encourage every employee to grow with the company."
         crumbs={[{ label: "Careers" }]}
-        seed="careers"
+        media="careers"
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <a href="#positions" className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-white px-5 font-semibold text-ink-900 hover:bg-blue-50">

@@ -18,7 +18,7 @@ export default function WhyPage() {
         title="Clients don’t pay us for hard work. They pay us for results."
         lead="The strengths below are drawn from how GenuineIT describes its own delivery, principles and values."
         crumbs={[{ label: "Company", href: "/company/" }, { label: "Why GenuineIT" }]}
-        seed="why"
+        media="service-consulting"
       />
       <section className="bg-white py-[var(--section-y)]">
         <div className="container-x grid gap-4 md:grid-cols-2 lg:grid-cols-3">

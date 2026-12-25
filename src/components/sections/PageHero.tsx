@@ -1,61 +1,68 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs, type Crumb } from "@/components/layout/Breadcrumbs";
-import { PatternArt } from "@/components/graphics/PatternArt";
+import { Photo } from "@/components/ui/Photo";
+import type { MediaKey } from "@/content/media";
 
 /**
- * Inner-page hero. "dark" is the default editorial navy band; "light" is used for
- * utility pages (forms, compliance, legal) where a calmer opening reads better.
+ * Inner-page header. With `media` it is a full-width picture with the title over its quiet
+ * left side; without it, a calm light band for utility pages (forms, compliance, legal).
+ * `footer` is a strip along the bottom edge of the picture for supporting facts.
  */
 export function PageHero({
   eyebrow,
   title,
   lead,
   crumbs,
-  seed,
-  tone = "dark",
-  aside,
+  media,
+  footer,
   children,
 }: {
   eyebrow?: string;
   title: string;
   lead?: string;
   crumbs: Crumb[];
-  seed?: string;
-  tone?: "dark" | "light";
-  aside?: ReactNode;
+  media?: MediaKey;
+  footer?: ReactNode;
   children?: ReactNode;
 }) {
-  const dark = tone === "dark";
-  return (
-    <section
-      className={`relative overflow-hidden pt-[calc(var(--header-h)+2.5rem)] ${
-        dark ? "on-dark bg-ink-900 text-white" : "border-b border-line bg-platinum text-ink-900"
-      }`}
-    >
-      {dark ? (
-        <>
-          <div aria-hidden="true" className="grid-backdrop pointer-events-none absolute inset-0" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-0 h-full w-[62%] opacity-90 max-md:opacity-40">
-            <PatternArt seed={seed ?? title} className="h-full w-full" />
-            <div className="absolute inset-0 bg-gradient-to-r from-ink-900 via-ink-900/40 to-transparent" />
-          </div>
-          <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 size-[520px] rounded-full bg-blue-600/20 blur-3xl" />
-        </>
-      ) : (
-        <div aria-hidden="true" className="grid-backdrop-light pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent)]" />
-      )}
-      <div className="container-x relative pb-16 md:pb-20">
-        <Breadcrumbs items={crumbs} dark={dark} />
-        <div className={`mt-8 grid gap-10 ${aside ? "lg:grid-cols-[minmax(0,1fr)_minmax(280px,360px)] lg:items-end" : ""}`}>
-          <div className="max-w-3xl motion-safe:animate-rise">
+  if (!media) {
+    return (
+      <section className="relative overflow-hidden border-b border-line bg-platinum pt-[calc(var(--header-h)+2.5rem)] text-ink-900">
+        <div className="container-x relative pb-16 md:pb-20">
+          <Breadcrumbs items={crumbs} dark={false} />
+          <div className="mt-8 max-w-3xl motion-safe:animate-rise">
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-            <h1 className={`h-page mt-4 ${dark ? "text-white" : "text-ink-900"}`}>{title}</h1>
+            <h1 className="h-page mt-4">{title}</h1>
             {lead && <p className="lead mt-6 max-w-2xl">{lead}</p>}
             {children}
           </div>
-          {aside && <div className="motion-safe:animate-fade">{aside}</div>}
+        </div>
+      </section>
+    );
+  }
+  return (
+    <section className="on-dark relative isolate flex min-h-[min(78svh,760px)] flex-col overflow-hidden bg-ink-950 text-white">
+      <div aria-hidden="true" className="photo-layer absolute inset-0 -z-10">
+        <Photo media={media} sizes="100vw" hero className="object-[72%_50%] motion-safe:animate-settle" />
+        <div className="photo-scrim absolute inset-0" />
+      </div>
+      <div className="container-x flex flex-1 flex-col pt-[calc(var(--header-h)+1.75rem)]">
+        {/* phones: the trail sits with the title, on the dark part of the picture */}
+        <div className="max-md:mt-auto max-md:pt-52">
+          <Breadcrumbs items={crumbs} dark />
+        </div>
+        <div className="max-w-3xl pb-14 pt-6 motion-safe:animate-rise md:mt-auto md:pb-16 md:pt-24">
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+          <h1 className="h-page mt-4 text-white">{title}</h1>
+          {lead && <p className="lead mt-6 max-w-2xl">{lead}</p>}
+          {children}
         </div>
       </div>
+      {footer && (
+        <div className="border-t border-white/15 bg-ink-950/60 backdrop-blur-md">
+          <div className="container-x">{footer}</div>
+        </div>
+      )}
     </section>
   );
 }

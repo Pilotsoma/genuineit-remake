@@ -48,10 +48,15 @@
 
   --animate-rise: rise 600ms var(--ease-out-soft) both;
   --animate-fade: fade 500ms ease-out both;
+  --animate-settle: settle 1400ms var(--ease-out-soft) both;
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes settle {
+    from { transform: scale(1.05); }
+    to { transform: none; }
   }
   @keyframes fade {
     from { opacity: 0; }
@@ -138,7 +143,78 @@
   .h-page { font-size: var(--step-page); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; }
   .h-section { font-size: var(--step-section); line-height: 1.08; letter-spacing: -0.028em; }
   .lead { font-size: var(--step-lead); line-height: 1.6; color: var(--color-text-muted); }
-  .on-dark .lead { color: #b8c6da; }
+  .on-dark .lead { color: #d3deec; }
+
+  /* Scrims keep text on pictures above 4.5:1 whatever the picture behind it. */
+  .photo-scrim {
+    background:
+      linear-gradient(to bottom, rgb(5 13 26 / 0.7), transparent 9rem),
+      linear-gradient(to top, rgb(5 13 26 / 0.6), transparent 50%),
+      linear-gradient(to right, rgb(5 13 26 / 0.86), rgb(5 13 26 / 0.62) 42%, transparent 78%);
+  }
+  .hero-scrim {
+    background:
+      linear-gradient(to bottom, rgb(5 13 26 / 0.65), transparent 9rem),
+      linear-gradient(to top, rgb(5 13 26 / 0.85), transparent 65%),
+      linear-gradient(to right, rgb(5 13 26 / 0.7), rgb(5 13 26 / 0.35) 45%, transparent 75%);
+  }
+  /* Tablets: text runs across most of the picture. */
+  @media (min-width: 768px) and (max-width: 1099px) {
+    .photo-scrim {
+      background:
+        linear-gradient(to bottom, rgb(5 13 26 / 0.75), transparent 11rem),
+        linear-gradient(to top, rgb(5 13 26 / 0.85), rgb(5 13 26 / 0.55) 50%, transparent 85%),
+        linear-gradient(to right, rgb(5 13 26 / 0.8), rgb(5 13 26 / 0.55) 60%, rgb(5 13 26 / 0.1));
+    }
+  }
+  /* Phones: the picture fills only the top, so the scene stays recognisable, and fades into
+     the dark ground where the text begins (about 16rem down). */
+  @media (max-width: 767px) {
+    .photo-layer { bottom: auto; height: 24rem; }
+    .photo-scrim {
+      background: linear-gradient(
+        to bottom,
+        rgb(5 13 26 / 0.6),
+        rgb(5 13 26 / 0.08) 7rem,
+        rgb(5 13 26 / 0.12) 10rem,
+        rgb(5 13 26 / 0.86) 16rem,
+        rgb(5 13 26) 24rem
+      );
+    }
+    .hero-scrim {
+      background:
+        linear-gradient(to bottom, rgb(5 13 26 / 0.5), transparent 7rem),
+        linear-gradient(to top, rgb(5 13 26 / 0.96), rgb(5 13 26 / 0.8) 52%, transparent 76%);
+    }
+  }
+
+  /* Home industries: swipeable row on phones, picture mosaic from 640px */
+  .industry-rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .industry-rail > * { scroll-snap-align: start; }
+  @media (min-width: 640px) {
+    .industry-rail {
+      grid-auto-flow: row;
+      grid-auto-columns: auto;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      overflow: visible;
+      max-width: calc(1320px + var(--gutter) * 2);
+      margin-inline: auto;
+    }
+  }
+  @media (min-width: 1024px) {
+    .industry-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
 
   /* Rich text inside migrated content */
   .prose-g p + p { margin-top: 1.05em; }
@@ -190,4 +266,13 @@
 
 @media print {
   header[data-site-header], footer[data-site-footer], .no-print { display: none !important; }
+}
+
+/* The header bar is see-through at the top of pages that open on a picture. Outside the
+   cascade layers on purpose, so it wins over the bar's own utility classes. */
+body:has([data-hero-photo]) header[data-at-top="true"] {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
 }

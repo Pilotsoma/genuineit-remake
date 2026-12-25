@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/Button";
-import { PatternArt } from "@/components/graphics/PatternArt";
+import { Photo } from "@/components/ui/Photo";
 
 export const metadata = { title: "Page not found", robots: { index: false } };
 
@@ -14,11 +14,12 @@ const popular = [
 
 export default function NotFound() {
   return (
-    <section className="on-dark relative isolate flex min-h-[80svh] items-center overflow-hidden bg-ink-900 pt-[var(--header-h)] text-white">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-60">
-        <PatternArt seed="404" variant="contour" className="h-full w-full" />
+    <section className="on-dark relative isolate flex min-h-[80svh] items-center overflow-hidden bg-ink-950 pt-[var(--header-h)] text-white">
+      <div aria-hidden="true" className="photo-layer absolute inset-0 -z-10">
+        <Photo media="overview-industries" sizes="100vw" hero className="object-[72%_50%]" />
+        <div className="photo-scrim absolute inset-0" />
       </div>
-      <div className="container-x py-20">
+      <div className="container-x pb-20 pt-56 md:pt-20">
         <p className="eyebrow">Error 404</p>
         <h1 className="h-page mt-4 max-w-2xl">We couldn’t find that page.</h1>
         <p className="lead mt-5 max-w-xl">

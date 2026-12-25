@@ -30,21 +30,21 @@ place that maps pages to images; `Photo` renders one; `PageHero`, cards and `CTA
 **Produces:** `type MediaKey`; `mediaSrc(key: MediaKey, width: 960 | 1920): string`;
 `pageMedia(section: Section, slug: string, group: string): MediaKey`;
 `Photo({ media, sizes, priority?, className? })`.
-- [ ] Test: every industry has a distinct image; every catalog hero image returns 200
-- [ ] Generate, review by eye, optimise, implement, commit
+- [x] Test: every industry has a distinct image; every catalog hero image returns 200
+- [x] Generate, review by eye, optimise, implement, commit
 
 ### Task 2: Templates
 **Files:** modify `PageHero`, `Cards`, `DetailTemplate`, `CatalogGroups`, `CTASection`, and pages that use `PageHero`.
 **Consumes:** Task 1. **Produces:** `PageHero` prop `media?: MediaKey`; `IndustryCard` prop `media: MediaKey`.
-- [ ] Test: `/industries/oil-gas/` hero shows its own image; axe passes on every route
-- [ ] Implement, commit
+- [x] Test: `/industries/oil-gas/` hero shows its own image; axe passes on every route
+- [x] Implement, commit
 
 ### Task 3: Home page
 **Files:** create `src/components/sections/HeroFilm.tsx`; modify `src/app/page.tsx`, `src/styles/globals.css`.
-- [ ] Tests: film requested on desktop with motion allowed; not requested on phone; not requested with reduced
+- [x] Tests: film requested on desktop with motion allowed; not requested on phone; not requested with reduced
   motion; pause button toggles playback; still visible when the film request fails
-- [ ] Implement, commit
+- [x] Implement, commit
 
 ### Task 4: Verify and document
-- [ ] Full Playwright suite, typecheck, contrast over photos, page weight, visual check at phone/tablet/desktop
-- [ ] Update `docs/design-system.md`, `docs/owner-approval-required.md`, `docs/screenshots`; commit; push
+- [x] Full Playwright suite, typecheck, contrast over photos, page weight, visual check at phone/tablet/desktop
+- [x] Update `docs/design-system.md`, `docs/owner-approval-required.md`, `docs/screenshots`; commit; push

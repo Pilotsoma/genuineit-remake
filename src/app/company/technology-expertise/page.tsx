@@ -19,7 +19,7 @@ export default function TechnologyPage() {
         title="Consultants across the enterprise technology stack."
         lead={companyProfile.specialization}
         crumbs={[{ label: "Company", href: "/company/" }, { label: "Technology Expertise" }]}
-        seed="technology"
+        media="service-managed"
       >
         <nav aria-label="Technology categories" className="mt-10 flex flex-wrap gap-2">
           {technologyExpertise.map((t) => (

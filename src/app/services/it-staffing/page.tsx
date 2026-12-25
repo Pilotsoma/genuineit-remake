@@ -4,7 +4,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { CTASection } from "@/components/sections/CTASection";
 import { InquiryForm } from "@/components/forms/InquiryForm";
-import { PatternArt } from "@/components/graphics/PatternArt";
+import { Photo } from "@/components/ui/Photo";
 import { mission, brochureStaffing, technologyExpertise } from "@/content/company";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
@@ -34,7 +34,7 @@ export default function StaffingPage() {
         title="IT Staffing & Staff Augmentation"
         lead="We support the rapidly evolving human capital needs of our clients through a flexible and adaptable engagement model — providing the right people at the right time to every project."
         crumbs={[{ label: "Services", href: "/services/" }, { label: "IT Staffing" }]}
-        seed="it-staffing"
+        media="service-talent"
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <a href="#request-talent" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-blue-600 px-5 font-semibold text-white hover:bg-blue-700">
@@ -70,8 +70,9 @@ export default function StaffingPage() {
             </ul>
           </div>
           <div data-reveal className="on-dark relative isolate overflow-hidden rounded-[18px] bg-ink-900 p-8 text-white md:p-10">
-            <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-60">
-              <PatternArt seed="professionals-path" variant="graph" className="h-full w-full" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10">
+              <Photo media="careers" sizes="(min-width: 768px) 50vw, 100vw" className="object-[72%_50%]" />
+              <div className="absolute inset-0 bg-ink-950/70" />
             </div>
             <span className="grid size-12 place-items-center rounded-[12px] bg-cyan-400/15 text-cyan-400 ring-1 ring-cyan-400/30">
               <Briefcase aria-hidden="true" className="size-5" />

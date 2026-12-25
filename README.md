@@ -25,7 +25,7 @@ Requirements: Node.js ≥ 20.9 (tested on Node 24). Python 3 is only needed to r
 
 ```
 src/app/            routes (App Router, static export)
-src/components/     layout/, sections/, forms/, careers/, compliance/, graphics/, ui/, seo/
+src/components/     layout/, sections/, forms/, careers/, compliance/, ui/, seo/
 src/content/        site facts, services, solutions, industries, company, careers, clients, resources,
                     compliance/lca-records.json, navigation
 src/styles/         design tokens (Tailwind v4 @theme)

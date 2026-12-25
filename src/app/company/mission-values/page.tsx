@@ -18,7 +18,7 @@ export default function MissionPage() {
         title={`“${mission.statement}.”`}
         lead={mission.supporting}
         crumbs={[{ label: "Company", href: "/company/" }, { label: "Mission, Vision & Values" }]}
-        seed="mission"
+        media="industry-banking"
       />
 
       <section className="bg-white py-[var(--section-y)]">

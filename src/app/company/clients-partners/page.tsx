@@ -27,7 +27,7 @@ export default function ClientsPage() {
         title="Relationships Built on Trust"
         lead={clientsIntro}
         crumbs={[{ label: "Company", href: "/company/" }, { label: "Clients & Partners" }]}
-        seed="clients"
+        media="overview-services"
       >
         <p className="mt-8 max-w-2xl rounded-[12px] border border-white/15 bg-white/5 p-4 text-[0.9rem] leading-relaxed text-white/75">
           Organizations are grouped by the type of organization they are. Some engagements are direct and others are delivered

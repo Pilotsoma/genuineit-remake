@@ -16,7 +16,7 @@ no serious or critical violations (24 Nov 2026). Contrast issues found earlier w
 - Forms: explicit labels, required markers, `aria-invalid` + `aria-describedby` errors, focus on first error, live region for status, honeypot hidden from AT.
 - LCA table: `caption`, `th scope="col"`, row headers; mobile card view; search/filter result counts in `aria-live`; PDF links have accessible names including the LCA number.
 - Careers filters use `aria-pressed`.
-- Decorative SVG art `aria-hidden`; globe has `role="img"` + label; logos have organization names as alt.
+- Photography is decorative (`alt=""`); logos have organization names as alt. The home film has a visible pause button.
 - Reduced motion: all animation/transition disabled under `prefers-reduced-motion`; content never depends on animation (reveal content is visible without JS).
 - Colour tokens chosen for ≥ 4.5:1 body text; cyan used for text only on navy.
 

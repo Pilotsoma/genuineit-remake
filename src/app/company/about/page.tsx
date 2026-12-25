@@ -4,7 +4,7 @@ import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { CTASection } from "@/components/sections/CTASection";
 import { ServiceCard } from "@/components/sections/Cards";
-import { PatternArt } from "@/components/graphics/PatternArt";
+import { Photo } from "@/components/ui/Photo";
 import { companyProfile, mission } from "@/content/company";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
@@ -33,7 +33,7 @@ export default function AboutPage() {
         title="IT consulting and talent, built on a guaranteed commitment."
         lead={companyProfile.overview}
         crumbs={[{ label: "Company", href: "/company/" }, { label: "About GenuineIT" }]}
-        seed="about"
+        media="about"
       />
 
       {/* Promise */}
@@ -49,8 +49,9 @@ export default function AboutPage() {
             </p>
           </div>
           <div data-reveal className="on-dark relative isolate overflow-hidden rounded-[18px] bg-ink-900 p-8 text-white">
-            <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-70">
-              <PatternArt seed="houston-hq" variant="rings" className="h-full w-full" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10">
+              <Photo media="hero" sizes="(min-width: 1024px) 40vw, 100vw" className="object-[72%_50%]" />
+              <div className="absolute inset-0 bg-ink-950/70" />
             </div>
             <p className="flex items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-cyan-400">
               <MapPin aria-hidden="true" className="size-4" /> Headquarters

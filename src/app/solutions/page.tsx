@@ -20,7 +20,7 @@ export default function SolutionsPage() {
         title="Enterprise applications that work as one."
         lead="GenuineIT helps organizations implement, integrate, upgrade and support the enterprise platforms that run their business — from ERP and CRM to content, analytics and digital commerce."
         crumbs={[{ label: "Solutions" }]}
-        seed="solutions-overview"
+        media="overview-solutions"
       />
       <section aria-label="Platforms" className="border-b border-line bg-platinum">
         <div className="container-x flex flex-col gap-4 py-7 md:flex-row md:items-center md:gap-10">

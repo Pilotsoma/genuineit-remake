@@ -33,7 +33,6 @@ export default async function JobPage({ params }: Params) {
   return (
     <>
       <PageHero
-        tone="light"
         eyebrow={job.category}
         title={job.title}
         crumbs={[{ label: "Careers", href: "/careers/" }, { label: job.title }]}

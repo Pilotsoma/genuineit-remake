@@ -25,7 +25,7 @@ const paragraphs = [
 export default function DisclaimerPage() {
   return (
     <>
-      <PageHero tone="light" eyebrow="Legal" title="Disclaimer" crumbs={[{ label: "Legal" }, { label: "Disclaimer" }]} />
+      <PageHero eyebrow="Legal" title="Disclaimer" crumbs={[{ label: "Legal" }, { label: "Disclaimer" }]} />
       <section className="bg-white py-[clamp(3.5rem,2.5rem+3vw,6rem)]">
         <div className="container-x">
           <div className="max-w-3xl space-y-5 text-[1.02rem] leading-[1.75] text-ink-800">

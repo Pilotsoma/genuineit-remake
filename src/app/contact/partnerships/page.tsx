@@ -17,7 +17,7 @@ export default function PartnershipsPage() {
         title="Create value together."
         lead="The world we operate in is undergoing dramatic change, creating an environment of volatility, complexity and uncertainty. We partner closely with our clients to navigate it, leveraging a wide range of human capital assets to help deliver their most important initiatives."
         crumbs={[{ label: "Contact", href: "/contact/" }, { label: "Partnerships" }]}
-        seed="partnerships"
+        media="solution-crm"
       />
       <section className="bg-white py-[clamp(3.5rem,2.5rem+3vw,6rem)]">
         <div className="container-x grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">

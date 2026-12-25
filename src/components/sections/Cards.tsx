@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Icon } from "@/components/ui/Icon";
-import { PatternArt } from "@/components/graphics/PatternArt";
+import { Photo } from "@/components/ui/Photo";
+import type { MediaKey } from "@/content/media";
 
 export function ServiceCard({
   href,
@@ -38,25 +39,38 @@ export function ServiceCard({
   );
 }
 
-/** Larger visual card used for industries (abstract art instead of stock photography). */
-export function IndustryCard({ href, title, summary, icon, index = 0 }: { href: string; title: string; summary: string; icon?: string; index?: number }) {
+/** Picture card used for industries: the photograph carries it, the text sits on its dark lower edge. */
+export function IndustryCard({
+  href,
+  title,
+  summary,
+  media,
+  index = 0,
+  className = "",
+  sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+}: {
+  href: string;
+  title: string;
+  summary: string;
+  media: MediaKey;
+  index?: number;
+  className?: string;
+  sizes?: string;
+}) {
   return (
     <Link
       href={href}
       data-reveal
       style={{ ["--reveal-delay" as string]: `${(index % 3) * 60}ms` }}
-      className="on-dark group relative isolate flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[16px] bg-ink-900 p-6 text-white md:p-7"
+      className={`on-dark group relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden rounded-[14px] bg-ink-950 p-6 text-white md:p-7 ${className}`}
     >
-      <div aria-hidden="true" className="absolute inset-0 -z-10 transition-transform duration-700 ease-out group-hover:scale-[1.04]">
-        <PatternArt seed={href} className="h-full w-full" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Photo media={media} sizes={sizes} className="object-[72%_50%] transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-950 from-5% via-ink-950/75 via-45% to-transparent to-75%" />
       </div>
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink-950 via-ink-950/70 to-ink-900/10" />
-      <span className="mb-auto grid size-11 place-items-center rounded-[10px] bg-white/10 text-cyan-400 ring-1 ring-white/15 backdrop-blur-sm">
-        <Icon name={icon} className="size-5" />
-      </span>
-      <h3 className="mt-16 font-display text-[1.35rem] font-bold leading-tight">{title}</h3>
-      <p className="mt-2 text-[0.93rem] leading-relaxed text-white/75">{summary}</p>
-      <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400">
+      <h3 className="font-display text-[1.45rem] font-bold leading-tight">{title}</h3>
+      <p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-white/80">{summary}</p>
+      <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400">
         Explore <ArrowUpRight aria-hidden="true" className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </span>
     </Link>
