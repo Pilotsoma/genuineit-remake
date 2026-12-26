@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About GenuineIT — Houston IT Consulting & Staffing",
   description:
-    "GenuineIT is a global IT consulting and system development services provider headquartered in Houston, Texas, specializing in ERP, Microsoft technologies and staff augmentation.",
+    "GenuineIT is a Houston IT consulting and staffing company helping public and private organizations with ERP, cloud, data and software projects.",
   path: "/company/about/",
 });
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
     <>
       <PageHero
         eyebrow="About GenuineIT"
-        title="IT consulting and talent, built on a guaranteed commitment."
+        title="About GenuineIT: Houston IT Consulting and Staffing Company"
         lead={companyProfile.overview}
         crumbs={[{ label: "Company", href: "/company/" }, { label: "About GenuineIT" }]}
         media="about"

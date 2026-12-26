@@ -12,9 +12,9 @@ import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = pageMetadata({
-  title: "IT Staffing & Staff Augmentation in Houston",
+  title: "IT Staffing Agency in Houston, TX | GenuineIT",
   description:
-    "IT staffing and staff augmentation from GenuineIT: contract, project-based and full-time technology professionals across ERP, Microsoft, cloud, data and QA — headquartered in Houston, Texas.",
+    "Hire contract, project or full-time IT professionals. GenuineIT is a Houston IT staffing agency covering ERP, cloud, data and QA roles.",
   path: "/services/it-staffing/",
 });
 
@@ -25,13 +25,40 @@ const models = [
   { title: "Try before you commit", text: "Test an employee’s technical skills and team compatibility through a contract engagement." },
 ];
 
+const roles = [
+  { area: "ERP and enterprise applications", text: "Consultants for SAP, Oracle, PeopleSoft, JD Edwards, Microsoft Dynamics and Siebel who can help with implementation and support." },
+  { area: "Software development", text: "Developers who work with Java, .NET, C#, ColdFusion, PowerBuilder and mainframe systems on custom business software." },
+  { area: "Cloud and infrastructure", text: "Azure data engineers, AWS engineers, DevOps engineers, AIX and UNIX administrators, and Cisco network administrators and engineers." },
+  { area: "Data and databases", text: "Data analysts, data scientists, data engineers and database administrators, with skills such as Informatica, DataStage, Cognos, Power BI, SQL and DB2." },
+  { area: "Quality assurance and testing", text: "Testers for manual QA, test automation, Selenium, mobile testing and telecom testing." },
+  { area: "CRM and content management", text: "Salesforce and Sitecore specialists, plus SharePoint developers, administrators and architects." },
+  { area: "Integration and middleware", text: "Specialists in BizTalk, MQSI administration, SOA and ESB who connect applications, messages and processes." },
+  { area: "Business and systems analysis", text: "Business analysts, system analysts and quality analysts for requirements, analysis and quality work." },
+];
+
+const hiringSteps = [
+  { title: "Tell us about the role", text: "Send us the skills, engagement type and timing you have in mind. A member of our team will follow up to discuss your requirements. We start with discovery, so we understand your workforce challenge before we suggest a solution." },
+  { title: "We search for candidates", text: "Our staffing team looks for matching resumes through professional networks, job portals and university websites. We also work with subcontracting companies that supply people for client needs." },
+  { title: "We evaluate the matches", text: "We research and assess candidates to screen out people who are not qualified. Our recruiters come from the software development industry, so they understand the work behind the job title." },
+  { title: "You bring the person on board", text: "Choose a contract, project or full-time arrangement. We can support you from sourcing and evaluating candidates through employee onboarding." },
+];
+
+const employerQuestions = [
+  { q: "Can I try a contractor before making a full-time hire?", a: "Yes. A contract engagement lets you test a person’s technical skills and see how they fit with your team. If you are considering contract-to-hire, choose that option on the request form below." },
+  { q: "Do you only work with employers in Houston?", a: "No. Our headquarters is in Houston, Texas, and we serve clients across the United States and globally. Our engagement model supports onsite, domestic and offshore work." },
+  { q: "Do you work with small businesses?", a: "Yes. We provide recruitment services to small businesses that need an affordable alternative to in-house recruiting. As companies grow, many find that they do not have the time or staff to recruit well on their own." },
+  { q: "What types of organizations do you support?", a: "We work with public and private sector clients. Our industry experience includes energy, oil and gas, manufacturing, banking, insurance, health care, government, transportation, communications and retail." },
+  { q: "Can you manage more of our hiring process?", a: "Yes. Our managed sourcing services include needs assessment, workforce planning, business reviews and strategy, and vendor management. This lets your employees focus on core business needs." },
+  { q: "How do your consultants keep their skills current?", a: "We provide our consultants with instructor-led online training, mentoring and technical support. Topics include Java, .NET, SAP, SharePoint, cloud computing, Selenium testing and business analysis." },
+];
+
 export default function StaffingPage() {
   const prof = services.find((s) => s.slug === "professional-services")!;
   return (
     <>
       <PageHero
         eyebrow="Talent & Staffing"
-        title="IT Staffing & Staff Augmentation"
+        title="IT Staffing Agency in Houston, Serving Employers Nationwide"
         lead="We support the rapidly evolving human capital needs of our clients through a flexible and adaptable engagement model — providing the right people at the right time to every project."
         crumbs={[{ label: "Services", href: "/services/" }, { label: "IT Staffing" }]}
         media="service-talent"
@@ -100,7 +127,7 @@ export default function StaffingPage() {
       <section className="bg-white pb-[var(--section-y)] pt-10">
         <div className="container-x grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="Workforce challenges" title="Contract staff that solves real hiring problems." />
+            <SectionHeading eyebrow="Workforce challenges" title="Contract IT Staffing for Hard-to-Fill Roles" />
             <p className="lead mt-5" data-reveal>
               {prof.lead}
             </p>
@@ -124,7 +151,7 @@ export default function StaffingPage() {
       {/* Engagement models */}
       <section className="bg-platinum py-[var(--section-y)]">
         <div className="container-x">
-          <SectionHeading eyebrow="Engagement models" title="Flexible ways to add capacity." text="A flexible and adaptable engagement model for every kind of workforce need." />
+          <SectionHeading eyebrow="Engagement models" title="Contract, Project and Full-Time IT Hiring" text="A flexible and adaptable engagement model for every kind of workforce need." />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {models.map((m, i) => (
               <div key={m.title} data-reveal style={{ ["--reveal-delay" as string]: `${i * 60}ms` }} className="rounded-[14px] border border-line bg-white p-7">
@@ -141,7 +168,7 @@ export default function StaffingPage() {
       <section className="bg-white py-[var(--section-y)]">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <SectionHeading eyebrow="Staffing services" title="From augmentation to managed sourcing." />
+            <SectionHeading eyebrow="Staffing services" title="IT Staff Augmentation and Managed Hiring" />
             <div className="prose-g mt-6" data-reveal>
               <p>{brochureStaffing.staffAugmentation}</p>
               <p>{brochureStaffing.managedSourcing}</p>
@@ -185,7 +212,7 @@ export default function StaffingPage() {
         <div aria-hidden="true" className="grid-backdrop absolute inset-0" />
         <div className="container-x relative grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
           <div>
-            <SectionHeading dark eyebrow="How we recruit" title="A wide network, matched to your requirements." />
+            <SectionHeading dark eyebrow="How we recruit" title="How Our IT Recruiters Find Your Candidates" />
           </div>
           <div className="prose-g [&_p]:!text-white/80" data-reveal>
             <p>
@@ -208,6 +235,64 @@ export default function StaffingPage() {
               See all technology expertise <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Roles we fill */}
+      <section className="bg-white py-[var(--section-y)]">
+        <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHeading
+              eyebrow="Roles we fill"
+              title="IT Roles We Fill for Employers"
+              text="GenuineIT specializes in ERP and Microsoft technologies. Our consultants also work in software development, cloud, data, testing and integration. These are the main areas we staff."
+            />
+          </div>
+          <div data-reveal>
+            <dl className="divide-y divide-line-strong border-y border-line-strong">
+              {roles.map((r) => (
+                <div key={r.area} className="grid gap-x-8 gap-y-1 py-4 sm:grid-cols-[230px_minmax(0,1fr)] sm:items-baseline">
+                  <dt className="font-display text-[1.05rem] font-bold text-ink-900">{r.area}</dt>
+                  <dd className="text-[0.95rem] leading-relaxed text-text-muted">{r.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* How hiring works */}
+      <section className="bg-platinum py-[var(--section-y)]">
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="How hiring works"
+            title="How to Hire IT Staff With GenuineIT"
+            text="You tell us who you need. We find and evaluate candidates, and we can support you through onboarding."
+          />
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {hiringSteps.map((s, i) => (
+              <div key={s.title} data-reveal style={{ ["--reveal-delay" as string]: `${i * 60}ms` }} className="rounded-[14px] border border-line bg-white p-7">
+                <span className="font-display text-sm font-bold text-blue-600">0{i + 1}</span>
+                <h3 className="mt-4 font-display text-[1.2rem] font-bold text-ink-900">{s.title}</h3>
+                <p className="mt-2.5 text-[0.95rem] leading-relaxed text-text-muted">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Employer questions */}
+      <section className="bg-white py-[var(--section-y)]">
+        <div className="container-x">
+          <SectionHeading eyebrow="Employer questions" title="Common Questions From Employers" />
+          <ul className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-12">
+            {employerQuestions.map((e, i) => (
+              <li key={e.q} data-reveal style={{ ["--reveal-delay" as string]: `${(i % 3) * 60}ms` }}>
+                <h3 className="font-display text-[1.2rem] font-bold leading-snug text-ink-900">{e.q}</h3>
+                <p className="mt-2 text-[0.97rem] leading-relaxed text-text-muted">{e.a}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

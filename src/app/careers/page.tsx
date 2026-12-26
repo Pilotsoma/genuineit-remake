@@ -11,7 +11,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Careers — Technology Jobs in Houston, TX",
   description:
-    "Explore technology career opportunities with GenuineIT in Houston, Texas: software developers, DevOps and release engineers, Sitecore, .NET and application developers.",
+    "See open technology jobs at GenuineIT in Houston, TX, including software developer, DevOps and Sitecore roles. Send us your resume today.",
   path: "/careers/",
 });
 
@@ -22,7 +22,7 @@ export default function CareersPage() {
     <>
       <PageHero
         eyebrow="Careers"
-        title="Build Your Future With GenuineIT."
+        title="Technology Jobs in Houston, TX"
         lead="We welcome new ideas and innovation from all levels and areas of operation — and encourage every employee to grow with the company."
         crumbs={[{ label: "Careers" }]}
         media="careers"
