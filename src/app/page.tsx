@@ -7,8 +7,8 @@ import { HeroFilm } from "@/components/sections/HeroFilm";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { IndustryCard } from "@/components/sections/Cards";
 import { CTASection } from "@/components/sections/CTASection";
-import { ClientLogoGrid } from "@/components/sections/ClientLogoGrid";
-import { clientLogos, featuredClientIds, clientsDisclaimer } from "@/content/clients";
+import { LogoCarousel } from "@/components/sections/LogoCarousel";
+import { featuredClientIds, publicClientLogos, clientsDisclaimer } from "@/content/clients";
 import { technologyExpertise, whyGenuineIT, companyProfile } from "@/content/company";
 import { getIndustry } from "@/content/industries";
 import { jobs } from "@/content/careers";
@@ -67,7 +67,8 @@ const homeIndustries = ["oil-gas", "energy-utilities", "manufacturing", "banking
   .filter(Boolean);
 
 export default function HomePage() {
-  const featured = featuredClientIds.map((id) => clientLogos.find((c) => c.id === id)!).filter(Boolean);
+  const rank = (id: string) => (featuredClientIds.indexOf(id) + 1 || featuredClientIds.length + 1);
+  const logos = [...publicClientLogos].sort((a, b) => rank(a.id) - rank(b.id));
   const jobPreview = jobs.slice(0, 4);
 
   return (
@@ -126,9 +127,8 @@ export default function HomePage() {
             </div>
             <TextLink href="/company/clients-partners/">View all clients &amp; partners</TextLink>
           </div>
-          <ClientLogoGrid logos={featured} className="mt-8" bare />
-          <p className="mt-4 text-[0.8rem] text-text-subtle">{clientsDisclaimer}</p>
         </div>
+        <LogoCarousel logos={logos} note={clientsDisclaimer} />
       </section>
 
       {/* Capabilities */}

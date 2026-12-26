@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/sections/PageHero";
 import { ClientLogoGrid } from "@/components/sections/ClientLogoGrid";
 import { CTASection } from "@/components/sections/CTASection";
-import { clientLogos, clientsDisclaimer, clientsIntro, itServicesPartnerNames } from "@/content/clients";
+import { publicClientLogos, clientsDisclaimer, clientsIntro, itServicesPartnerNames } from "@/content/clients";
 import type { ClientLogo } from "@/types/content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -18,8 +18,6 @@ const groups: { type: ClientLogo["orgType"]; title: string; text: string }[] = [
 ];
 
 export default function ClientsPage() {
-  // An unidentified flag graphic from the legacy grid is held back pending owner review.
-  const visible = clientLogos.filter((l) => l.id !== "us-flag");
   return (
     <>
       <PageHero
@@ -38,7 +36,7 @@ export default function ClientsPage() {
       <section className="bg-white py-[var(--section-y)]">
         <div className="container-x space-y-16">
           {groups.map((g) => {
-            const logos = visible.filter((l) => l.orgType === g.type);
+            const logos = publicClientLogos.filter((l) => l.orgType === g.type);
             return (
               <section key={g.type} aria-labelledby={`g-${g.type}`}>
                 <div className="mb-6 flex flex-col gap-1 md:flex-row md:items-end md:justify-between" data-reveal>

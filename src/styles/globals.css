@@ -216,6 +216,33 @@
     .industry-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 
+  /* Client logos: two endless rows, full width, fading out at both edges */
+  .logo-carousel {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+  .logo-track {
+    display: flex;
+    width: max-content;
+    animation: logo-drift linear infinite;
+  }
+  .logo-carousel[data-paused="true"] .logo-track { animation-play-state: paused; }
+  @media (hover: hover) {
+    .logo-carousel:hover .logo-track { animation-play-state: paused; }
+  }
+  @keyframes logo-drift {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-carousel { mask-image: none; }
+    .logo-track {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+      animation: none;
+    }
+  }
+
   /* Rich text inside migrated content */
   .prose-g p + p { margin-top: 1.05em; }
   .prose-g p { color: var(--color-text-muted); font-size: 1.0625rem; }
