@@ -17,14 +17,11 @@ import { site } from "@/content/site";
 import { mediaSrc, pageMedia } from "@/content/media";
 import { pageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  ...pageMetadata({
-    title: "IT Consulting, Staffing & Technology Solutions",
-    description: site.description,
-    path: "/",
-  }),
-  title: { absolute: "GenuineIT LLC | IT Consulting, Staffing & Technology Solutions" },
-};
+export const metadata = pageMetadata({
+  title: "IT Staffing & Consulting Company in Houston, TX | GenuineIT",
+  description: site.description,
+  path: "/",
+});
 
 const capabilities: Capability[] = [
   {
@@ -94,11 +91,14 @@ export default function HomePage() {
         <HeroFilm src="/media/hero.mp4" />
         <div aria-hidden="true" className="hero-scrim pointer-events-none absolute inset-0" />
         <div className="container-x relative z-10 pb-[clamp(3rem,9svh,6.5rem)] pt-[calc(var(--header-h)+2rem)]">
-          <h1 className="h-hero">
+          <h1 className="eyebrow leading-[1.65] motion-safe:animate-rise">
+            IT Staffing and Consulting for Employers in Houston and Nationwide
+          </h1>
+          <p className="h-hero mt-4 text-balance font-display">
             <span className="block motion-safe:animate-rise [animation-delay:80ms]">Technology.</span>
             <span className="block motion-safe:animate-rise [animation-delay:160ms]">Talent.</span>
             <span className="block motion-safe:animate-rise [animation-delay:240ms]">Transformation.</span>
-          </h1>
+          </p>
           <p className="lead mt-6 max-w-xl motion-safe:animate-rise [animation-delay:320ms]">
             Empowering organizations with innovative IT solutions, experienced technology professionals and enterprise
             consulting expertise.
@@ -136,7 +136,7 @@ export default function HomePage() {
         <div className="container-x">
           <SectionHeading
             id="cap-h"
-            title="Core capabilities for the modern enterprise."
+            title="Our IT Staffing and Consulting Services"
             text="Talent, consulting and engineering services that integrate seamlessly with your existing IT infrastructure."
             action={<TextLink href="/services/">All services</TextLink>}
           />
@@ -174,7 +174,7 @@ export default function HomePage() {
         <div className="container-x">
           <SectionHeading
             id="ind-h"
-            title="Industry insight behind every engagement."
+            title="Industries We Staff and Support"
             text="Domain practices that understand the regulations, value chains and pressures of each sector."
             action={<TextLink href="/industries/">All industries</TextLink>}
           />
@@ -232,7 +232,7 @@ export default function HomePage() {
         <div className="container-x">
           <SectionHeading
             id="why-h"
-            title="A partner measured by results."
+            title="Why Employers Choose GenuineIT"
             text="Clients don’t pay us for hard work; they pay us for results. Here is what our clients can expect from every engagement."
             action={<TextLink href="/company/why-genuineit/">Why clients choose GenuineIT</TextLink>}
           />

@@ -13,21 +13,24 @@ export function pageMetadata({
   noindex?: boolean;
 }): Metadata {
   const url = site.url + path;
-  const desc = description.length > 160 ? description.slice(0, description.lastIndexOf(" ", 157)) + "…" : description;
+  // The root layout adds the site name to plain titles. A title that already ends with it is used as is.
+  const suffix = ` | ${site.shortName}`;
+  const branded = title.endsWith(suffix);
+  const socialTitle = branded ? title : title + suffix;
   return {
-    title,
-    description: desc,
+    title: branded ? { absolute: title } : title,
+    description,
     alternates: { canonical: url },
     openGraph: {
       type: "website",
       url,
       siteName: site.name,
-      title: `${title} | ${site.shortName}`,
-      description: desc,
+      title: socialTitle,
+      description,
       locale: "en_US",
       images: [{ url: "/og/genuineit-og.png", width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` }],
     },
-    twitter: { card: "summary_large_image", title: `${title} | ${site.shortName}`, description: desc, images: ["/og/genuineit-og.png"] },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images: ["/og/genuineit-og.png"] },
     robots: noindex ? { index: false, follow: true } : undefined,
   };
 }
