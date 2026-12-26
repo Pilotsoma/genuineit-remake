@@ -80,6 +80,9 @@ export const clientLogos: ClientLogo[] = [
   L("allegis", "Allegis Group", "allegis.jpg", 195, 124, "Staffing & IT services", [clientsPage]),
 ];
 
+/** Logos we show. An unidentified flag graphic from the legacy grid is held back pending owner review. */
+export const publicClientLogos = clientLogos.filter((l) => l.id !== "us-flag");
+
 /**
  * Names listed as text on the legacy /it-services.php page ("We are partnered with below
  * clients to supply IT resources to meet their IT Needs."), verbatim apart from spelling.
@@ -103,7 +106,7 @@ export const itServicesPartnerNames = [
   "Deloitte Consulting",
 ];
 
-/** Selection for the home page trust band (logos rendered with original colours). */
+/** Logos that lead the home page carousel; the rest follow. */
 export const featuredClientIds = [
   "samsung",
   "chevron",

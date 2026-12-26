@@ -33,7 +33,7 @@ Max content width 1320px + fluid gutter (20→64px) via `.container-x`; section 
 ## Components
 
 `layout/` Header (mega menu, keyboard + Escape), MobileNavigation (focus trap, 44px+ targets), Footer, Logo, Breadcrumbs (+BreadcrumbList schema).
-`sections/` PageHero (dark/light), SectionHeading, BlockRenderer (6 list layouts, split, quote, prose), DetailTemplate, CatalogGroups, ServiceCard, IndustryCard, ClientLogoGrid, CTASection, ContactDetails.
+`sections/` PageHero (dark/light), SectionHeading, BlockRenderer (6 list layouts, split, quote, prose), DetailTemplate, CatalogGroups, ServiceCard, IndustryCard, ClientLogoGrid (Clients page), LogoCarousel (home; pauses on hover or with its button, wrapped list with reduced motion), CTASection, ContactDetails.
 `forms/` InquiryForm (business, staffing, partnership, general).
 `careers/` JobsExplorer. `compliance/` LcaExplorer. `sections/` also holds HeroFilm (home background film) and CapabilityIndex (list that drives one large picture). `ui/` LinkButton, TextLink, Icon, Photo, RevealController.
 
