@@ -49,3 +49,17 @@ test("a certified record always has a document entry, and only certified records
     expect(Boolean(r.document), r.serial).toBe(r.status === "Certified");
   }
 });
+
+test("in-process records are labelled, offer no PDF, and can be filtered", async ({ page }) => {
+  const inProcess = lcaRecords.filter((r) => r.status === "In process");
+  test.skip(inProcess.length === 0, "no in-process records at the moment");
+  await page.goto("/compliance/lca/");
+  await page.getByLabel("Status", { exact: true }).selectOption("In process");
+  const rows = page.locator("table tbody tr");
+  await expect(rows).toHaveCount(inProcess.length);
+  for (const [i, r] of inProcess.entries()) {
+    await expect(rows.nth(i)).toContainText(r.lcaNumber);
+    await expect(rows.nth(i)).toContainText("Available once certified");
+    await expect(rows.nth(i).getByRole("link")).toHaveCount(0);
+  }
+});

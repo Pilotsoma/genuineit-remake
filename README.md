@@ -4,7 +4,7 @@ Rebuild of [genuineitllc.com](https://genuineitllc.com): a statically exported N
 company's existing **Apache + PHP 8.1** hosting, with a small PHP endpoint for the inquiry forms.
 
 - 83 static pages: home, company, 30 service pages, 9 solutions, 12 industries, careers (8 postings), LCA compliance
-  portal (78 records), contact, resources, legal.
+  portal (80 records), contact, resources, legal.
 - All 65 reachable legacy pages are mapped to new URLs with 301 redirects; legacy PDF URLs are unchanged.
 - Business content lives in `src/content/` — not in components.
 
