@@ -138,9 +138,8 @@ export function LcaExplorer({ records }: { records: LcaRecord[] }) {
 }
 
 function StatusBadge({ status }: { status: string }) {
-  return (
-    <span className="inline-flex items-center rounded-full bg-[#e7f6ee] px-2.5 py-1 text-[0.78rem] font-semibold text-success ring-1 ring-success/20">{status}</span>
-  );
+  const tone = status === "Certified" ? "bg-[#e7f6ee] text-success ring-success/20" : "bg-[#fdf4e0] text-warning ring-warning/20";
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-[0.78rem] font-semibold ring-1 ${tone}`}>{status}</span>;
 }
 
 function DocLink({ r }: { r: LcaRecord }) {
@@ -157,6 +156,7 @@ function DocLink({ r }: { r: LcaRecord }) {
       </a>
     );
   }
+  if (!r.document) return <span className="text-[0.82rem] text-text-subtle">Available once certified</span>;
   return (
     <span className="inline-flex items-center gap-1.5 text-[0.82rem] text-text-subtle" title="The linked document returned “not found” on the legacy website.">
       <FileX aria-hidden="true" className="size-4" /> Document pending
