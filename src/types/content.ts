@@ -72,6 +72,7 @@ export type LcaRecord = {
   lcaNumber: string;
   title: string;
   location: string;
+  /** "Certified", or "In process" (with document null) until the certified PDF is added */
   status: string;
   document: { path: string; legacyPath: string; available: boolean } | null;
 };

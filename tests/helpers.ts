@@ -8,5 +8,5 @@ export function sitemapPaths(): string[] {
 
 export const legacyRedirects: { from: string; to: string }[] = JSON.parse(readFileSync("docs/legacy-redirects.json", "utf8")).redirects;
 
-export type Lca = { serial: string; lcaNumber: string; title: string; document: { path: string; available: boolean } | null };
+export type Lca = { serial: string; lcaNumber: string; title: string; status: string; document: { path: string; available: boolean } | null };
 export const lcaRecords: Lca[] = JSON.parse(readFileSync("src/content/compliance/lca-records.json", "utf8"));

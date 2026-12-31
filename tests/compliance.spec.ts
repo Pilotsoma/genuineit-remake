@@ -1,11 +1,13 @@
 import { test, expect } from "@playwright/test";
 import { lcaRecords } from "./helpers";
 
-test("LCA directory lists every source record in original order", async ({ page }) => {
+test("LCA directory lists every record, newest first, then the legacy records in original order", async ({ page }) => {
   await page.goto("/compliance/lca/");
   const rows = page.locator("table tbody tr");
-  await expect(rows).toHaveCount(75);
-  expect(lcaRecords.length).toBe(75);
+  await expect(rows).toHaveCount(lcaRecords.length);
+  // the 75 records from the legacy site stay complete at the end of the list
+  const legacy = lcaRecords.slice(-75);
+  expect([legacy[0].serial, legacy[74].serial]).toEqual(["GIT-LCA-82", "GIT-LCA-9"]);
   const serials = await page.locator("table tbody tr th").allTextContents();
   expect(serials).toEqual(lcaRecords.map((r) => r.serial));
   // duplicates in the source are preserved, not merged
@@ -27,7 +29,7 @@ test("LCA search by number and by title", async ({ page }) => {
 test("every available LCA PDF downloads as a PDF", async ({ request }) => {
   test.setTimeout(180_000);
   const withDocs = lcaRecords.filter((r) => r.document?.available);
-  expect(withDocs.length).toBe(70);
+  expect(withDocs.length).toBeGreaterThanOrEqual(73);
   for (const r of withDocs) {
     const res = await request.get(encodeURI(r.document!.path));
     expect(res.status(), r.document!.path).toBe(200);
@@ -38,5 +40,12 @@ test("every available LCA PDF downloads as a PDF", async ({ request }) => {
 
 test("records whose PDF is missing at source are clearly marked", async ({ page }) => {
   await page.goto("/compliance/lca/");
-  await expect(page.locator("table").getByText("Document pending")).toHaveCount(lcaRecords.filter((r) => !r.document?.available).length);
+  await expect(page.locator("table").getByText("Document pending")).toHaveCount(lcaRecords.filter((r) => r.document && !r.document.available).length);
+});
+
+test("a certified record always has a document entry, and only certified records do", async () => {
+  for (const r of lcaRecords) {
+    expect(["Certified", "In process"], r.serial).toContain(r.status);
+    expect(Boolean(r.document), r.serial).toBe(r.status === "Certified");
+  }
 });
