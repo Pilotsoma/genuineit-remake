@@ -1,7 +1,27 @@
 [
   {
-    "id": "lca-078",
+    "id": "lca-080",
     "order": 1,
+    "serial": "GIT-LCA-87",
+    "lcaNumber": "I-200-26363-462946",
+    "title": "Sr. Software Engineer",
+    "location": "1749 Journey Forth Trl, Wylie, Collin County, Texas - 75098",
+    "status": "In process",
+    "document": null
+  },
+  {
+    "id": "lca-079",
+    "order": 2,
+    "serial": "GIT-LCA-86",
+    "lcaNumber": "I-200-26363-462777",
+    "title": "Sr. Azure Developer -Data",
+    "location": "2908 W Royal Ln, Apt 3037, Irving, Dallas County, Texas - 75063",
+    "status": "In process",
+    "document": null
+  },
+  {
+    "id": "lca-078",
+    "order": 3,
     "serial": "GIT-LCA-85",
     "lcaNumber": "I-200-26297-321214",
     "title": "SAP BW Native HANA Consultant",
@@ -15,7 +35,7 @@
   },
   {
     "id": "lca-077",
-    "order": 2,
+    "order": 4,
     "serial": "GIT-LCA-84",
     "lcaNumber": "I-200-26184-078023",
     "title": "Project Delivery Specialist",
@@ -29,7 +49,7 @@
   },
   {
     "id": "lca-076",
-    "order": 3,
+    "order": 5,
     "serial": "GIT-LCA-83",
     "lcaNumber": "I-200-26099-772859",
     "title": "Application Tester/Developer",
@@ -43,7 +63,7 @@
   },
   {
     "id": "lca-001",
-    "order": 4,
+    "order": 6,
     "serial": "GIT-LCA-82",
     "lcaNumber": "I-200-25199-184003",
     "title": "IT Consultant",
@@ -57,7 +77,7 @@
   },
   {
     "id": "lca-002",
-    "order": 5,
+    "order": 7,
     "serial": "GIT-LCA-81",
     "lcaNumber": "I-200-25200-187078",
     "title": "Java / Applications Developer",
@@ -71,7 +91,7 @@
   },
   {
     "id": "lca-003",
-    "order": 6,
+    "order": 8,
     "serial": "GIT-LCA-80",
     "lcaNumber": "I-200-25224-235387",
     "title": "Application Tester/ Developer",
@@ -85,7 +105,7 @@
   },
   {
     "id": "lca-004",
-    "order": 7,
+    "order": 9,
     "serial": "GIT-LCA-79",
     "lcaNumber": "I-200-25094-834521",
     "title": "Java / Applications Developer",
@@ -99,7 +119,7 @@
   },
   {
     "id": "lca-005",
-    "order": 8,
+    "order": 10,
     "serial": "GIT-LCA-78",
     "lcaNumber": "I-200-25073-775037",
     "title": "Software Engineer / Release Engineer",
@@ -113,7 +133,7 @@
   },
   {
     "id": "lca-006",
-    "order": 9,
+    "order": 11,
     "serial": "GIT-LCA-77",
     "lcaNumber": "I-200-25067-759798",
     "title": "Software Developer",
@@ -127,7 +147,7 @@
   },
   {
     "id": "lca-007",
-    "order": 10,
+    "order": 12,
     "serial": "GIT-LCA-76",
     "lcaNumber": "I-200-25015-618891",
     "title": "Software Engineer-Applications(API)Development & Integration",
@@ -141,7 +161,7 @@
   },
   {
     "id": "lca-008",
-    "order": 11,
+    "order": 13,
     "serial": "GIT-LCA-75",
     "lcaNumber": "I-200-25007-598869",
     "title": "Software Engineer / DevOps Engineer",
@@ -155,7 +175,7 @@
   },
   {
     "id": "lca-009",
-    "order": 12,
+    "order": 14,
     "serial": "GIT-LCA-74",
     "lcaNumber": "I-200-24353-552892",
     "title": "Genesys CTI Engineer",
@@ -169,7 +189,7 @@
   },
   {
     "id": "lca-010",
-    "order": 13,
+    "order": 15,
     "serial": "GIT-LCA-73",
     "lcaNumber": "I-200-24284-397437",
     "title": "Sitecore Developer / Software Developer",
@@ -183,7 +203,7 @@
   },
   {
     "id": "lca-011",
-    "order": 14,
+    "order": 16,
     "serial": "GIT-LCA-72",
     "lcaNumber": "I-200-24268-358931",
     "title": "Application Developer",
@@ -197,7 +217,7 @@
   },
   {
     "id": "lca-012",
-    "order": 15,
+    "order": 17,
     "serial": "GIT-LCA-71",
     "lcaNumber": "I-200-24215-239841",
     "title": "SOFTWARE ENGINEER / RELEASE ENGINEER",
@@ -211,7 +231,7 @@
   },
   {
     "id": "lca-013",
-    "order": 16,
+    "order": 18,
     "serial": "GIT-LCA-70",
     "lcaNumber": "I-200-24133-985786",
     "title": "SOFTWARE DEVELOPER",
@@ -225,7 +245,7 @@
   },
   {
     "id": "lca-014",
-    "order": 17,
+    "order": 19,
     "serial": "GIT-LCA-69",
     "lcaNumber": "I-200-24157-071855",
     "title": "SOFTWARE TEST ENGINEER",
@@ -239,7 +259,7 @@
   },
   {
     "id": "lca-015",
-    "order": 18,
+    "order": 20,
     "serial": "GIT-LCA-68",
     "lcaNumber": "I-200-24157-071862",
     "title": "SOFTWARE DEVELOPER",
@@ -253,7 +273,7 @@
   },
   {
     "id": "lca-016",
-    "order": 19,
+    "order": 21,
     "serial": "GIT-LCA-67",
     "lcaNumber": "I-200-24116-923691",
     "title": ".NET DEVELOPER",
@@ -267,7 +287,7 @@
   },
   {
     "id": "lca-017",
-    "order": 20,
+    "order": 22,
     "serial": "GIT-LCA-66",
     "lcaNumber": "I-200-24079-810142",
     "title": "Software Engineer",
@@ -281,7 +301,7 @@
   },
   {
     "id": "lca-018",
-    "order": 21,
+    "order": 23,
     "serial": "GIT-LCA-65",
     "lcaNumber": "I-200-24063-766006",
     "title": "Genesys CTI Engineer",
@@ -295,7 +315,7 @@
   },
   {
     "id": "lca-019",
-    "order": 22,
+    "order": 24,
     "serial": "GIT-LCA-64",
     "lcaNumber": "I-200-24063-765992",
     "title": "Azure Developer (DATA)",
@@ -309,7 +329,7 @@
   },
   {
     "id": "lca-020",
-    "order": 23,
+    "order": 25,
     "serial": "GIT-LCA-63",
     "lcaNumber": "I-200-24052-734452",
     "title": "Azure Developer (DATA)",
@@ -323,7 +343,7 @@
   },
   {
     "id": "lca-021",
-    "order": 24,
+    "order": 26,
     "serial": "GIT-LCA-62",
     "lcaNumber": "I-200-24026-668946",
     "title": "Genesys CTI Engineer",
@@ -337,7 +357,7 @@
   },
   {
     "id": "lca-022",
-    "order": 25,
+    "order": 27,
     "serial": "GIT-LCA-61",
     "lcaNumber": "I-200-23322-511805",
     "title": "Java/Applications Developer",
@@ -351,7 +371,7 @@
   },
   {
     "id": "lca-023",
-    "order": 26,
+    "order": 28,
     "serial": "GIT-LCA-60",
     "lcaNumber": "I-200-23264-368001",
     "title": "SOFTWARE DEVELOPER",
@@ -365,7 +385,7 @@
   },
   {
     "id": "lca-024",
-    "order": 27,
+    "order": 29,
     "serial": "GIT-LCA-59",
     "lcaNumber": "I-200-23171-125929",
     "title": "PRODUCT OWNER",
@@ -379,7 +399,7 @@
   },
   {
     "id": "lca-025",
-    "order": 28,
+    "order": 30,
     "serial": "GIT-LCA-58",
     "lcaNumber": "I-200-23166-116699",
     "title": ".Net Developer",
@@ -393,7 +413,7 @@
   },
   {
     "id": "lca-026",
-    "order": 29,
+    "order": 31,
     "serial": "GIT-LCA-57",
     "lcaNumber": "I-200-23137-028194",
     "title": "SAP EWM CONSULTANT",
@@ -407,7 +427,7 @@
   },
   {
     "id": "lca-027",
-    "order": 30,
+    "order": 32,
     "serial": "GIT-LCA-56",
     "lcaNumber": "I-200-23105-936446",
     "title": "Systems Tester / Developer",
@@ -421,7 +441,7 @@
   },
   {
     "id": "lca-028",
-    "order": 31,
+    "order": 33,
     "serial": "GIT-LCA-55",
     "lcaNumber": "I-200-23065-823686",
     "title": "Application Tester/Developer",
@@ -435,7 +455,7 @@
   },
   {
     "id": "lca-029",
-    "order": 32,
+    "order": 34,
     "serial": "GIT-LCA-54",
     "lcaNumber": "I-200-23024-721786",
     "title": "Software Developer",
@@ -449,7 +469,7 @@
   },
   {
     "id": "lca-030",
-    "order": 33,
+    "order": 35,
     "serial": "GIT-LCA-54",
     "lcaNumber": "I-200-23021-718416",
     "title": "Java / Applications Developer",
@@ -463,7 +483,7 @@
   },
   {
     "id": "lca-031",
-    "order": 34,
+    "order": 36,
     "serial": "GIT-LCA-53",
     "lcaNumber": "I-200-23007-687846",
     "title": "Software Engineer / Release Engineer",
@@ -477,7 +497,7 @@
   },
   {
     "id": "lca-032",
-    "order": 35,
+    "order": 37,
     "serial": "GIT-LCA-52",
     "lcaNumber": "I-200-23008-688320",
     "title": "DevOps Engineer",
@@ -491,7 +511,7 @@
   },
   {
     "id": "lca-033",
-    "order": 36,
+    "order": 38,
     "serial": "GIT-LCA-51",
     "lcaNumber": "I-200-23018-708888",
     "title": "Application Tester / Developer",
@@ -505,7 +525,7 @@
   },
   {
     "id": "lca-034",
-    "order": 37,
+    "order": 39,
     "serial": "GIT-LCA-50",
     "lcaNumber": "I-200-22256-468091",
     "title": "Applications Developer",
@@ -519,7 +539,7 @@
   },
   {
     "id": "lca-035",
-    "order": 38,
+    "order": 40,
     "serial": "GIT-LCA-49",
     "lcaNumber": "I-200-22213-388303",
     "title": "APPLICATION TESTER/DEVELOPER",
@@ -533,7 +553,7 @@
   },
   {
     "id": "lca-036",
-    "order": 39,
+    "order": 41,
     "serial": "GIT-LCA-48",
     "lcaNumber": "I-200-22201-365889",
     "title": "SENIOR RPA DEVELOPER",
@@ -547,7 +567,7 @@
   },
   {
     "id": "lca-037",
-    "order": 40,
+    "order": 42,
     "serial": "GIT-LCA-47",
     "lcaNumber": "I-200-22201-365997",
     "title": "APPLICATION TESTER/DEVELOPER",
@@ -561,7 +581,7 @@
   },
   {
     "id": "lca-038",
-    "order": 41,
+    "order": 43,
     "serial": "GIT-LCA-46",
     "lcaNumber": "I-200-22200-362499",
     "title": "SAP EWM CONSULTANT",
@@ -575,7 +595,7 @@
   },
   {
     "id": "lca-039",
-    "order": 42,
+    "order": 44,
     "serial": "GIT-LCA-45",
     "lcaNumber": "I-200-22200-362543",
     "title": "PRODUCT OWNER",
@@ -589,7 +609,7 @@
   },
   {
     "id": "lca-040",
-    "order": 43,
+    "order": 45,
     "serial": "GIT-LCA-44",
     "lcaNumber": "I-200-22140-194871",
     "title": "SAP TECHNICAL SERVICE MANAGER",
@@ -603,7 +623,7 @@
   },
   {
     "id": "lca-041",
-    "order": 44,
+    "order": 46,
     "serial": "GIT-LCA-43",
     "lcaNumber": "I-200-22146-217477",
     "title": "SR. DATAWAREHOUSE DEVELOPER",
@@ -617,7 +637,7 @@
   },
   {
     "id": "lca-042",
-    "order": 45,
+    "order": 47,
     "serial": "GIT-LCA-42",
     "lcaNumber": "I-200-22136-175147",
     "title": "JAVA UI DEVELOPER",
@@ -631,7 +651,7 @@
   },
   {
     "id": "lca-043",
-    "order": 46,
+    "order": 48,
     "serial": "GIT-LCA-41",
     "lcaNumber": "I-200-22109-085566",
     "title": "SITECORE DEVELOPER",
@@ -645,7 +665,7 @@
   },
   {
     "id": "lca-044",
-    "order": 47,
+    "order": 49,
     "serial": "GIT-LCA-40",
     "lcaNumber": "I-200-22077-991825",
     "title": "COMPUTER PROGRAMMERS/ EMBEDDED ENGINEER",
@@ -659,7 +679,7 @@
   },
   {
     "id": "lca-045",
-    "order": 48,
+    "order": 50,
     "serial": "GIT-LCA-39",
     "lcaNumber": "I-200-22061-942378",
     "title": "Application Developer",
@@ -673,7 +693,7 @@
   },
   {
     "id": "lca-046",
-    "order": 49,
+    "order": 51,
     "serial": "GIT-LCA-38",
     "lcaNumber": "I-200-22061-942347",
     "title": "Software Developer",
@@ -687,7 +707,7 @@
   },
   {
     "id": "lca-047",
-    "order": 50,
+    "order": 52,
     "serial": "GIT-LCA-37",
     "lcaNumber": "I-200-22025-850450",
     "title": "Application Developer",
@@ -701,7 +721,7 @@
   },
   {
     "id": "lca-048",
-    "order": 51,
+    "order": 53,
     "serial": "GIT-LCA-36",
     "lcaNumber": "I-200-21327-722020",
     "title": "Software Developers, Applications",
@@ -715,7 +735,7 @@
   },
   {
     "id": "lca-049",
-    "order": 52,
+    "order": 54,
     "serial": "GIT-LCA-35",
     "lcaNumber": "I-200-21244-560252",
     "title": "Applications Developer",
@@ -729,7 +749,7 @@
   },
   {
     "id": "lca-050",
-    "order": 53,
+    "order": 55,
     "serial": "GIT-LCA-34",
     "lcaNumber": "I-200-21126-291064",
     "title": "Software Developer, Applications",
@@ -743,7 +763,7 @@
   },
   {
     "id": "lca-051",
-    "order": 54,
+    "order": 56,
     "serial": "GIT-LCA-33",
     "lcaNumber": "I-200-21193-457566",
     "title": "Software Developer",
@@ -757,7 +777,7 @@
   },
   {
     "id": "lca-052",
-    "order": 55,
+    "order": 57,
     "serial": "GIT-LCA-32",
     "lcaNumber": "I-200-21153-363905",
     "title": "SOFTWARE DEVELOPER",
@@ -771,7 +791,7 @@
   },
   {
     "id": "lca-053",
-    "order": 56,
+    "order": 58,
     "serial": "GIT-LCA-31",
     "lcaNumber": "I-200-21126-291112",
     "title": "Product Applications Analyst",
@@ -785,7 +805,7 @@
   },
   {
     "id": "lca-054",
-    "order": 57,
+    "order": 59,
     "serial": "GIT-LCA-30",
     "lcaNumber": "I-200-21153-363869",
     "title": "Applications Developer",
@@ -799,7 +819,7 @@
   },
   {
     "id": "lca-055",
-    "order": 58,
+    "order": 60,
     "serial": "GIT-LCA-29",
     "lcaNumber": "I-200-21055-097284",
     "title": "SOFTWARE DEVELOPER",
@@ -813,7 +833,7 @@
   },
   {
     "id": "lca-056",
-    "order": 59,
+    "order": 61,
     "serial": "GIT-LCA-28",
     "lcaNumber": "I-200-21055-097284",
     "title": "SOFTWARE ENGINEER",
@@ -827,7 +847,7 @@
   },
   {
     "id": "lca-057",
-    "order": 60,
+    "order": 62,
     "serial": "GIT-LCA-27",
     "lcaNumber": "I-200-21061-111264",
     "title": "RPA Developer",
@@ -841,7 +861,7 @@
   },
   {
     "id": "lca-058",
-    "order": 61,
+    "order": 63,
     "serial": "GIT-LCA-26",
     "lcaNumber": "I-200-21041-067266",
     "title": "Genesys CTI Engineer",
@@ -855,7 +875,7 @@
   },
   {
     "id": "lca-059",
-    "order": 62,
+    "order": 64,
     "serial": "GIT-LCA-25",
     "lcaNumber": "I-200-20164-648444",
     "title": "Application Developer",
@@ -869,7 +889,7 @@
   },
   {
     "id": "lca-060",
-    "order": 63,
+    "order": 65,
     "serial": "GIT-LCA-24",
     "lcaNumber": "I-200-20206-734065",
     "title": "Applications Developer",
@@ -883,7 +903,7 @@
   },
   {
     "id": "lca-061",
-    "order": 64,
+    "order": 66,
     "serial": "GIT-LCA-23",
     "lcaNumber": "I-200-20246-800461",
     "title": "Application Tester/ Developer",
@@ -897,7 +917,7 @@
   },
   {
     "id": "lca-062",
-    "order": 65,
+    "order": 67,
     "serial": "GIT-LCA-22",
     "lcaNumber": "I-200-20270-846899",
     "title": "Systems Tester / Developer",
@@ -911,7 +931,7 @@
   },
   {
     "id": "lca-063",
-    "order": 66,
+    "order": 68,
     "serial": "GIT-LCA-21",
     "lcaNumber": "I-200-20149-606342",
     "title": "Software Engineer/Release Engineer",
@@ -925,7 +945,7 @@
   },
   {
     "id": "lca-064",
-    "order": 67,
+    "order": 69,
     "serial": "GIT-LCA-20",
     "lcaNumber": "I-200-20086-438665",
     "title": "Software developer/ Analytics Analyst",
@@ -939,7 +959,7 @@
   },
   {
     "id": "lca-065",
-    "order": 68,
+    "order": 70,
     "serial": "GIT-LCA-19",
     "lcaNumber": "I-200-20076-410739",
     "title": "JAVA / APPLICATIONS DEVELOPER",
@@ -953,7 +973,7 @@
   },
   {
     "id": "lca-066",
-    "order": 69,
+    "order": 71,
     "serial": "GIT-LCA-18",
     "lcaNumber": "I-200-20063-372270",
     "title": "Applications Tester/ Developer",
@@ -967,7 +987,7 @@
   },
   {
     "id": "lca-067",
-    "order": 70,
+    "order": 72,
     "serial": "GIT-LCA-17",
     "lcaNumber": "I-200-20037-301960",
     "title": "Systems Tester / Developer",
@@ -981,7 +1001,7 @@
   },
   {
     "id": "lca-068",
-    "order": 71,
+    "order": 73,
     "serial": "GIT-LCA-16",
     "lcaNumber": "I-200-19352-204020",
     "title": "Software Engineer/Release Engineer",
@@ -995,7 +1015,7 @@
   },
   {
     "id": "lca-069",
-    "order": 72,
+    "order": 74,
     "serial": "GIT-LCA-15",
     "lcaNumber": "I-200-20020-263695",
     "title": "Sr. Systems Specialist",
@@ -1009,7 +1029,7 @@
   },
   {
     "id": "lca-070",
-    "order": 73,
+    "order": 75,
     "serial": "GIT-LCA-14",
     "lcaNumber": "I-200-20007-238040",
     "title": "Applications Developer - Sharepoint",
@@ -1023,7 +1043,7 @@
   },
   {
     "id": "lca-071",
-    "order": 74,
+    "order": 76,
     "serial": "GIT-LCA-13",
     "lcaNumber": "I-200-19344-188560",
     "title": "APPLICATIONS DEVELOPER",
@@ -1037,7 +1057,7 @@
   },
   {
     "id": "lca-072",
-    "order": 75,
+    "order": 77,
     "serial": "GIT-LCA-12",
     "lcaNumber": "I-200-19221-927990",
     "title": "ETL DEVELOPER",
@@ -1051,7 +1071,7 @@
   },
   {
     "id": "lca-073",
-    "order": 76,
+    "order": 78,
     "serial": "GIT-LCA-11",
     "lcaNumber": "I-200-19021-533070",
     "title": "APPLICATIONS DEVELOPER",
@@ -1065,7 +1085,7 @@
   },
   {
     "id": "lca-074",
-    "order": 77,
+    "order": 79,
     "serial": "GIT-LCA-10",
     "lcaNumber": "I-200-25073-775037",
     "title": "Software Engineer / Release Engineer",
@@ -1079,7 +1099,7 @@
   },
   {
     "id": "lca-075",
-    "order": 78,
+    "order": 80,
     "serial": "GIT-LCA-9",
     "lcaNumber": "I-200-25262-322447",
     "title": "AI/ML Engineer",
